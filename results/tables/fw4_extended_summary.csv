@@ -1,0 +1,7 @@
+tokenizer,total_vocab,active_vocab,flop_reduction_pct,mean_parity_21lang,mean_parity_non_brahmic,gini_21lang,mean_bytes_per_token,mean_r_byte_pct,mean_lossless_pct,mean_split_grapheme_pct,mean_oov_tok_per_char
+SPARSE-INDIC Extended (21-Lang),204032,40192,80.3,1.1151,1.1289,0.0344,6.276,0.0,100.0,0.0,1.0
+OpenAI Legacy (cl100k_base),100277,100277,0.0,6.8741,6.7514,0.1935,1.965,47.57,100.0,11.4141,2.0
+OpenAI Modern (o200k_base),200019,200019,0.0,2.9046,5.1618,0.328,5.772,13.04,100.0,22.1032,2.0
+Qwen2.5 Byte-Level BPE,151665,151665,0.0,5.5411,4.5657,0.1951,2.411,0.0,85.19,13.2106,3.0
+XLM-RoBERTa,250002,250002,0.0,1.4723,1.4916,0.1088,7.707,0.0,65.33,7.536,3.0
+IndicBERTv2,250000,250000,0.0,1.4356,1.6399,0.1807,9.65,0.0,0.0,0.002,3.0

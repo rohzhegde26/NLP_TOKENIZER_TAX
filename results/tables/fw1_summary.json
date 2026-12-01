@@ -1,0 +1,44 @@
+{
+  "gpu": "NVIDIA L4",
+  "base_model": "Qwen/Qwen2.5-1.5B",
+  "training": {
+    "stage1_final_loss": 4.4475,
+    "stage2_final_loss": 3.4428,
+    "total_train_seconds": 363.5
+  },
+  "data_provenance": {
+    "eng_Latn": "wikimedia/wikipedia:20231101.en (2400 paras)",
+    "hin_Deva": "wikimedia/wikipedia:20231101.hi (800 paras)",
+    "mar_Deva": "wikimedia/wikipedia:20231101.mr (800 paras)",
+    "npi_Deva": "wikimedia/wikipedia:20231101.ne (800 paras)",
+    "ben_Beng": "wikimedia/wikipedia:20231101.bn (800 paras)",
+    "asm_Beng": "wikimedia/wikipedia:20231101.as (800 paras)",
+    "guj_Gujr": "wikimedia/wikipedia:20231101.gu (800 paras)",
+    "pan_Guru": "wikimedia/wikipedia:20231101.pa (800 paras)",
+    "ory_Orya": "wikimedia/wikipedia:20231101.or (800 paras)",
+    "tam_Taml": "wikimedia/wikipedia:20231101.ta (800 paras)",
+    "tel_Telu": "wikimedia/wikipedia:20231101.te (800 paras)",
+    "kan_Knda": "wikimedia/wikipedia:20231101.kn (800 paras)",
+    "mal_Mlym": "wikimedia/wikipedia:20231101.ml (800 paras)"
+  },
+  "mean_indic_bpb_base": 0.9608,
+  "mean_indic_bpb_dense_adapted": 0.9371,
+  "mean_indic_bpb_sparse_indic": 1.0646,
+  "eng_bpb_base": 0.9616,
+  "eng_bpb_sparse_indic": 1.6186,
+  "mean_indic_bel_b96_base": 24.17,
+  "mean_indic_bel_b96_dense": 24.25,
+  "mean_indic_bel_b96_sparse": 28.0,
+  "eng_bel_full_base": 79.0,
+  "eng_bel_full_sparse": 72.0,
+  "mean_indic_e2e_speedup_x": 1.09,
+  "sentinel_switch_events": [
+    {
+      "step": 8,
+      "sentinel": "<SWITCH:hin_Deva>",
+      "new_active_vocab": 48384,
+      "swap_ms": 7.6262160000624135
+    }
+  ],
+  "sentinel_out_of_script_leakage": 0
+}

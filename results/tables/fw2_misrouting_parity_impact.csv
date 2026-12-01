@@ -1,0 +1,9 @@
+cluster,language,misrouted_bank,parity_if_misrouted,parity_if_properly_routed,parity_tax_eliminated,token_reduction_pct
+Deva,mar_Deva,hin_Deva,1.8112,1.0959,0.7152,39.49
+Deva,npi_Deva,hin_Deva,1.6735,0.9943,0.6792,40.59
+Deva,mai_Deva,hin_Deva,1.5006,1.1129,0.3877,25.84
+Deva,san_Deva,hin_Deva,1.7662,1.2199,0.5463,30.93
+Beng,asm_Beng,ben_Beng,1.9868,1.0942,0.8926,44.93
+Beng,mni_Beng,ben_Beng,2.2927,1.1571,1.1357,49.53
+Arab,snd_Arab,urd_Arab,2.2045,1.0594,1.1451,51.95
+Arab,kas_Arab,urd_Arab,1.8281,1.3028,0.5253,28.74

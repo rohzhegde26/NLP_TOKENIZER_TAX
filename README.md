@@ -338,6 +338,51 @@ Generates the Master Comparative Scorecard across all 10 baseline tokenizers, Pa
 
 ---
 
+## 10. Phase 3: Extended Research & End-to-End GPU Validation (Future Works 1, 2, 4, 7)
+
+Four major extensions from the paper's future-work roadmap were implemented, tested, and empirically evaluated locally and on Google Colab Pro GPU (`NVIDIA L4` / `A100`):
+
+### FW-4: Expanding Beyond 12 Brahmic Languages & Scripts (21 Non-English Languages, 13 Scripts)
+- **Implementation:** Generalized 384-token Script-Relative Fallback ([script_fallback.py](src/sparse_indic/script_fallback.py)), multi-script grapheme & Perso-Arabic diacritic guard ([extended_pretokenizer.py](src/sparse_indic/extended_pretokenizer.py)), and 21 decoupled 8,192-token banks ([extended_tokenizer.py](src/sparse_indic/extended_tokenizer.py), [languages_extended.yaml](configs/languages_extended.yaml)).
+- **New Scripts & Languages:** Perso-Arabic (`urd_Arab`, `snd_Arab`, `kas_Arab`), Ol Chiki (`sat_Olck`), shared-script scheduled/classical Indian (`mai_Deva`, `san_Deva`, `mni_Beng`), and cross-regional global generalization (`tha_Thai`, `amh_Ethi`).
+- **Results on FLORES-200 `devtest` (22 languages, `results/tables/fw4_extended_summary.csv`):**
+  - **Sparsity Scaling:** Total vocab grows to **204,032** while active GPU vocab stays **40,192** → **80.30% FLOP & active-memory reduction** (up from 69.16% at 12 banks).
+  - **Parity & Fairness:** Mean 21-language parity **$1.115\times$** (Non-Brahmic parity **$1.129\times$**, Gini **$0.0344$**), vs. OpenAI `o200k_base` ($2.905\times$ overall / $5.162\times$ non-Brahmic, Gini $0.3280$) and `Qwen2.5` ($5.541\times$ overall / $4.566\times$ non-Brahmic).
+  - **Structural Integrity:** **100.00%** lossless round-trip across all 21,252 sentences, **0.0000%** split graphemes/diacritics, **$0.00\%$** $R_{\text{byte}}$, and exact **1.00 token/char** OOV fallback across every registered script.
+  - Figure: `results/figures/fw4_extended_21lang_parity.png`.
+
+### FW-2: Learned Sub-Millisecond Shared-Script & Code-Mixed Router
+- **Implementation:** [learned_router.py](src/sparse_indic/learned_router.py) replaces single-default Unicode block mapping and static keyword lists with compact character 2–4 gram Naive Bayes disambiguators trained strictly on FLORES `dev` splits (`data/learned_router_model.json`), plus dynamic `<SWITCH:lang>` LM-head bank swapping.
+- **Results (`results/tables/fw2_router_benchmark.csv`, `fw2_misrouting_parity_impact.csv`):**
+  - **Shared-Script Disambiguation (11,132 FLORES `devtest` sentences across Devanagari 5-way, Bengali-Assamese 3-way, Perso-Arabic 3-way):** **99.20% mean accuracy** (vs. **18.18%** heuristic baseline) at **`p50 = 0.524 ms`** median latency.
+  - **Pure English Rejection:** **0.00%** false-positive rate on English Belebele ($0/900$) and **0.10%** on English FLORES `devtest` ($1/1012$).
+  - **Romanized Code-Mix Recall:** **100.0%** ($14/14$) on `code_mix_probes.json` even when all baseline keywords are stripped (vs. **0.0%** heuristic).
+  - **Downstream Parity Saved:** Eliminates **25.8% to 51.9%** excess tokens caused by shared-script misrouting (e.g., `snd_Arab` $2.204\times \to 1.059\times$, `mni_Beng` $2.293\times \to 1.157\times$, `asm_Beng` $1.987\times \to 1.094\times$, `mar_Deva` $1.811\times \to 1.096\times$).
+  - Figure: `results/figures/fw2_router_disambiguation.png`.
+
+### FW-7: Multi-Scale Causal Audit (0.5B → 14B) & Generative Output-Fertility Tax (Colab GPU)
+- **Implementation:** [colab_fw7_causal_scale.py](scripts/colab_fw7_causal_scale.py) evaluates 5 ungated models (`Qwen2.5-0.5B`, `3B`, `7B`, `14B`, and `Qwen3-4B`) across 15 Belebele languages (150 items/lang = 2,100 Indic items/model) at two fixed budgets ($B=96, 192$) with exact 5,000-resample per-item paired bootstrap, plus chat-formatted generative CoT output-cap evaluation on `Qwen2.5-7B-Instruct`.
+- **Key Findings (`results/tables/fw7_causal_scaling_summary.csv`, `fw7_generative_output_tax.csv`):**
+  - **Scaling Amplifies the Tokenizer Tax:** Rather than disappearing with scale, the causal truncation gap grows monotonically across a $28\times$ parameter sweep:
+    - `Qwen2.5-0.5B`: $B=96$ **$+2.33\%$** ($p=0.007$)
+    - `Qwen2.5-3B-Instruct`: $B=96$ **$+14.33\%$**, $B=192$ **$+11.67\%$** ($p<0.0001$)
+    - `Qwen2.5-7B-Instruct`: $B=96$ **$+21.52\%$**, $B=192$ **$+16.95\%$** ($p<0.0001$)
+    - `Qwen2.5-14B-Instruct`: $B=96$ **$+23.71\%$**, $B=192$ **$+22.24\%$** ($p<0.0001$)
+    - `Qwen3-4B`: $B=96$ **$+23.00\%$**, $B=192$ **$+20.48\%$** ($p<0.0001$)
+  - **Generative CoT Output-Fertility Tax (`Qwen2.5-7B-Instruct`):** Under an equal 64-token output cap, English achieves **96.7%** accuracy with **0.0%** premature truncation in **0.41 s**, whereas Indic languages suffer **87.2% mean premature truncation** and collapse to **10.3%** accuracy — recovering to **48.1% ($+37.8$ pp)** and **1.1%** truncation under parity-scaled caps at **$4.0\times$–$11.2\times$** decoding latency.
+  - Figure: `results/figures/fw7_causal_scaling_and_output_tax.png`.
+
+### FW-1: End-to-End Continual Adaptation of `Qwen2.5-1.5B` with SPARSE-INDIC (Colab GPU)
+- **Implementation:** [llm_adapter.py](src/sparse_indic/llm_adapter.py) and [colab_fw1_llm_adaptation.py](scripts/colab_fw1_llm_adaptation.py) transplant SPARSE-INDIC onto `Qwen/Qwen2.5-1.5B` ($d_{\text{model}}=1536$) with active-bank sparse cross-entropy, two-stage continual adaptation (450 steps embed+head warmup + 600 steps joint LoRA $r=32$ on 12,000 clean deduplicated `wikimedia/wikipedia` paragraphs with 25% English replay), and a matched-compute dense LoRA baseline.
+- **Key Findings (`results/tables/fw1_summary.json`, `fw1_bpb_flores.csv`, `fw1_belebele_downstream.csv`, `fw1_init_ablation_curves.csv`):**
+  - **Downstream Belebele under Equal-Token Budget ($B=96$):** SPARSE-INDIC achieves **28.00%** mean Indic accuracy vs. **24.25%** for Matched-Compute Dense LoRA (**$+3.75\%$**) and **24.17%** for Base `Qwen2.5-1.5B` (**$+3.83\%$**).
+  - **Tokenizer-Invariant FLORES-200 `devtest` Bits-Per-Byte (BPB):** Reaches **1.0646 BPB** on Indic languages after just 1,050 adaptation steps (within $+0.127$ BPB of Dense LoRA `0.9371`).
+  - **`PanIndicSubspace` Initialization Ablation (Low-Resource `ory`, `asm`, `kan`, `tam`):** Cuts zero-shot initialization BPB from **2.1272** (`random`) and **1.5662** (`mean_subword`) down to **1.5531** (`pan_indic_subspace`), and achieves the lowest BPB at step 50 (**1.2495**) and step 150 (**1.2003**).
+  - **Live `<SWITCH:hin_Deva>` Sentinel Swap:** Verified mid-generation bank switching in **7.63 ms** with **0 out-of-script token leakage**, and up to **$1.34\times$** end-to-end wall-clock speedup on Kannada (`88` vs. `269` generated tokens) even before LoRA weight merging.
+  - Figure: `results/figures/fw1_llm_adaptation_results.png`.
+
+---
+
 ## Citation
 
 ```bibtex

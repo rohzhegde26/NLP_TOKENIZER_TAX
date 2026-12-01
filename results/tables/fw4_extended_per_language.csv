@@ -1,0 +1,128 @@
+tokenizer,language,script,is_brahmic,parity_ratio,bytes_per_token,r_byte_pct,lossless_pct,split_grapheme_pct,oov_tok_per_char
+SPARSE-INDIC Extended (21-Lang),eng_Latn,Latin,False,1.0,2.51,0.0,100.0,0.0,1.0
+SPARSE-INDIC Extended (21-Lang),hin_Deva,Devanagari,True,1.1381,5.569,0.0,100.0,0.0,1.0
+SPARSE-INDIC Extended (21-Lang),mar_Deva,Devanagari,True,1.0959,6.719,0.0,100.0,0.0,1.0
+SPARSE-INDIC Extended (21-Lang),npi_Deva,Devanagari,True,0.9943,6.898,0.0,100.0,0.0,1.0
+SPARSE-INDIC Extended (21-Lang),ben_Beng,Bengali,True,1.033,6.715,0.0,100.0,0.0,1.0
+SPARSE-INDIC Extended (21-Lang),asm_Beng,Bengali,True,1.0942,6.328,0.0,100.0,0.0,1.0
+SPARSE-INDIC Extended (21-Lang),guj_Gujr,Gujarati,True,1.1132,6.005,0.0,100.0,0.0,1.0
+SPARSE-INDIC Extended (21-Lang),pan_Guru,Gurmukhi,True,1.1479,5.622,0.0,100.0,0.0,1.0
+SPARSE-INDIC Extended (21-Lang),ory_Orya,Odia,True,1.0033,7.176,0.0,100.0,0.0,1.0
+SPARSE-INDIC Extended (21-Lang),tam_Taml,Tamil,True,1.1632,8.027,0.0,100.0,0.0,1.0
+SPARSE-INDIC Extended (21-Lang),tel_Telu,Telugu,True,1.1291,6.834,0.0,100.0,0.0,1.0
+SPARSE-INDIC Extended (21-Lang),kan_Knda,Kannada,True,1.1252,7.349,0.0,100.0,0.0,1.0
+SPARSE-INDIC Extended (21-Lang),mal_Mlym,Malayalam,True,1.1906,7.993,0.0,100.0,0.0,1.0
+SPARSE-INDIC Extended (21-Lang),urd_Arab,Perso-Arabic,False,1.1002,3.781,0.0,100.0,0.0,1.0
+SPARSE-INDIC Extended (21-Lang),snd_Arab,Perso-Arabic,False,1.0594,3.667,0.0,100.0,0.0,1.0
+SPARSE-INDIC Extended (21-Lang),kas_Arab,Perso-Arabic,False,1.3028,3.609,0.0,100.0,0.0,1.0
+SPARSE-INDIC Extended (21-Lang),sat_Olck,Ol Chiki,False,1.1286,6.311,0.0,100.0,0.0,1.0
+SPARSE-INDIC Extended (21-Lang),mai_Deva,Devanagari,True,1.1129,5.702,0.0,100.0,0.0,1.0
+SPARSE-INDIC Extended (21-Lang),san_Deva,Devanagari,True,1.2199,6.342,0.0,100.0,0.0,1.0
+SPARSE-INDIC Extended (21-Lang),mni_Beng,Bengali,True,1.1571,6.709,0.0,100.0,0.0,1.0
+SPARSE-INDIC Extended (21-Lang),tha_Thai,Thai,True,1.0543,9.888,0.0,100.0,0.0,1.0
+SPARSE-INDIC Extended (21-Lang),amh_Ethi,Ethiopic,False,1.0536,4.558,0.0,100.0,0.0,1.0
+OpenAI Legacy (cl100k_base),hin_Deva,Devanagari,True,4.8221,2.606,32.38,100.0,25.6934,2.0
+OpenAI Legacy (cl100k_base),mar_Deva,Devanagari,True,5.1144,2.589,36.03,100.0,28.7283,2.0
+OpenAI Legacy (cl100k_base),npi_Deva,Devanagari,True,4.838,2.621,34.34,100.0,27.935,2.0
+OpenAI Legacy (cl100k_base),ben_Beng,Bengali,True,5.8774,2.187,43.1,100.0,21.2591,2.0
+OpenAI Legacy (cl100k_base),asm_Beng,Bengali,True,6.2382,2.004,45.84,100.0,16.904,2.0
+OpenAI Legacy (cl100k_base),guj_Gujr,Gujarati,True,7.7634,1.59,50.51,100.0,0.0,2.0
+OpenAI Legacy (cl100k_base),pan_Guru,Gurmukhi,True,7.9488,1.613,50.16,100.0,0.0,2.0
+OpenAI Legacy (cl100k_base),ory_Orya,Odia,True,12.5942,1.072,92.94,100.0,0.0,2.0
+OpenAI Legacy (cl100k_base),tam_Taml,Tamil,True,7.7615,2.029,46.28,100.0,20.1219,2.0
+OpenAI Legacy (cl100k_base),tel_Telu,Telugu,True,8.4281,1.57,50.24,100.0,0.0,2.0
+OpenAI Legacy (cl100k_base),kan_Knda,Kannada,True,8.9761,1.559,50.38,100.0,0.0,2.0
+OpenAI Legacy (cl100k_base),mal_Mlym,Malayalam,True,9.0492,1.695,52.35,100.0,8.4273,2.0
+OpenAI Legacy (cl100k_base),urd_Arab,Perso-Arabic,False,4.402,1.964,35.35,100.0,0.2492,2.0
+OpenAI Legacy (cl100k_base),snd_Arab,Perso-Arabic,False,4.0209,1.958,33.12,100.0,0.5522,2.0
+OpenAI Legacy (cl100k_base),kas_Arab,Perso-Arabic,False,4.6651,1.824,39.5,100.0,4.2941,2.0
+OpenAI Legacy (cl100k_base),sat_Olck,Ol Chiki,False,12.9629,1.067,93.32,100.0,0.0,2.0
+OpenAI Legacy (cl100k_base),mai_Deva,Devanagari,True,4.9387,2.53,34.07,100.0,22.2408,2.0
+OpenAI Legacy (cl100k_base),san_Deva,Devanagari,True,5.0145,2.582,36.38,100.0,27.2595,2.0
+OpenAI Legacy (cl100k_base),mni_Beng,Bengali,True,6.8213,2.018,44.56,100.0,16.6667,2.0
+OpenAI Legacy (cl100k_base),tha_Thai,Thai,True,4.4126,3.086,7.2,100.0,19.3646,2.0
+OpenAI Legacy (cl100k_base),amh_Ethi,Ethiopic,False,7.7059,1.092,91.01,100.0,0.0,2.0
+OpenAI Modern (o200k_base),hin_Deva,Devanagari,True,1.5879,7.971,6.54,100.0,17.7412,2.0
+OpenAI Modern (o200k_base),mar_Deva,Devanagari,True,1.8386,7.265,6.24,100.0,27.9872,2.0
+OpenAI Modern (o200k_base),npi_Deva,Devanagari,True,1.6293,7.826,4.37,100.0,25.2558,2.0
+OpenAI Modern (o200k_base),ben_Beng,Bengali,True,1.7109,7.56,4.67,100.0,31.3706,2.0
+OpenAI Modern (o200k_base),asm_Beng,Bengali,True,2.0122,6.27,4.61,100.0,32.0083,2.0
+OpenAI Modern (o200k_base),guj_Gujr,Gujarati,True,1.8063,6.878,7.2,100.0,25.6051,2.0
+OpenAI Modern (o200k_base),pan_Guru,Gurmukhi,True,2.6452,4.893,5.96,100.0,22.674,2.0
+OpenAI Modern (o200k_base),ory_Orya,Odia,True,5.0495,2.698,12.97,100.0,30.7562,2.0
+OpenAI Modern (o200k_base),tam_Taml,Tamil,True,2.0014,7.926,7.24,100.0,37.2823,2.0
+OpenAI Modern (o200k_base),tel_Telu,Telugu,True,1.9559,6.82,7.58,100.0,33.8376,2.0
+OpenAI Modern (o200k_base),kan_Knda,Kannada,True,1.9882,7.088,7.06,100.0,31.5176,2.0
+OpenAI Modern (o200k_base),mal_Mlym,Malayalam,True,1.9727,7.83,6.59,100.0,34.703,2.0
+OpenAI Modern (o200k_base),urd_Arab,Perso-Arabic,False,1.6676,5.217,2.25,100.0,0.5455,2.0
+OpenAI Modern (o200k_base),snd_Arab,Perso-Arabic,False,1.7213,4.61,4.43,100.0,0.495,2.0
+OpenAI Modern (o200k_base),kas_Arab,Perso-Arabic,False,2.6396,3.256,16.17,100.0,8.3445,2.0
+OpenAI Modern (o200k_base),sat_Olck,Ol Chiki,False,13.927,1.003,99.72,100.0,0.0,2.0
+OpenAI Modern (o200k_base),mai_Deva,Devanagari,True,1.7718,7.097,4.03,100.0,18.0737,2.0
+OpenAI Modern (o200k_base),san_Deva,Devanagari,True,2.1133,6.178,4.58,100.0,33.4347,2.0
+OpenAI Modern (o200k_base),mni_Beng,Bengali,True,3.118,4.456,3.81,100.0,39.5745,2.0
+OpenAI Modern (o200k_base),tha_Thai,Thai,True,1.9868,6.917,2.66,100.0,12.961,2.0
+OpenAI Modern (o200k_base),amh_Ethi,Ethiopic,False,5.8536,1.452,55.05,100.0,0.0,2.0
+Qwen2.5 Byte-Level BPE,hin_Deva,Devanagari,True,4.4901,2.764,0.0,95.0,27.2316,3.0
+Qwen2.5 Byte-Level BPE,mar_Deva,Devanagari,True,4.6928,2.786,0.0,100.0,30.8722,3.0
+Qwen2.5 Byte-Level BPE,npi_Deva,Devanagari,True,4.4977,2.784,0.0,100.0,29.6268,3.0
+Qwen2.5 Byte-Level BPE,ben_Beng,Bengali,True,5.1042,2.483,0.0,34.0,23.9918,3.0
+Qwen2.5 Byte-Level BPE,asm_Beng,Bengali,True,5.4774,2.252,0.0,25.0,18.948,3.0
+Qwen2.5 Byte-Level BPE,guj_Gujr,Gujarati,True,6.8565,1.779,0.0,100.0,0.0,3.0
+Qwen2.5 Byte-Level BPE,pan_Guru,Gurmukhi,True,7.4003,1.712,0.0,39.0,0.0,3.0
+Qwen2.5 Byte-Level BPE,ory_Orya,Odia,True,9.893,1.349,0.0,83.0,0.0,3.0
+Qwen2.5 Byte-Level BPE,tam_Taml,Tamil,True,6.2319,2.497,0.0,100.0,24.5724,3.0
+Qwen2.5 Byte-Level BPE,tel_Telu,Telugu,True,7.1456,1.831,0.0,100.0,0.0,3.0
+Qwen2.5 Byte-Level BPE,kan_Knda,Kannada,True,7.0415,1.964,0.0,100.0,0.0,3.0
+Qwen2.5 Byte-Level BPE,mal_Mlym,Malayalam,True,7.3507,2.063,0.0,100.0,10.2043,3.0
+Qwen2.5 Byte-Level BPE,urd_Arab,Perso-Arabic,False,3.1982,2.664,0.0,99.0,0.3553,3.0
+Qwen2.5 Byte-Level BPE,snd_Arab,Perso-Arabic,False,2.8804,2.696,0.0,100.0,0.7791,3.0
+Qwen2.5 Byte-Level BPE,kas_Arab,Perso-Arabic,False,3.5239,2.383,0.0,94.0,5.5695,3.0
+Qwen2.5 Byte-Level BPE,sat_Olck,Ol Chiki,False,9.1139,1.499,0.0,100.0,0.0,3.0
+Qwen2.5 Byte-Level BPE,mai_Deva,Devanagari,True,4.454,2.768,0.0,97.0,24.1584,3.0
+Qwen2.5 Byte-Level BPE,san_Deva,Devanagari,True,4.5922,2.783,0.0,99.0,29.5433,3.0
+Qwen2.5 Byte-Level BPE,mni_Beng,Bengali,True,5.7208,2.376,0.0,24.0,19.3753,3.0
+Qwen2.5 Byte-Level BPE,tha_Thai,Thai,True,2.5866,5.182,0.0,100.0,32.1955,3.0
+Qwen2.5 Byte-Level BPE,amh_Ethi,Ethiopic,False,4.1121,2.018,0.0,100.0,0.0,3.0
+XLM-RoBERTa,hin_Deva,Devanagari,True,1.254,8.819,0.0,94.0,6.409,3.0
+XLM-RoBERTa,mar_Deva,Devanagari,True,1.2233,9.529,0.0,90.0,10.2086,3.0
+XLM-RoBERTa,npi_Deva,Devanagari,True,1.1305,9.843,0.0,93.0,6.5832,3.0
+XLM-RoBERTa,ben_Beng,Bengali,True,1.3808,8.178,0.0,29.0,10.7081,3.0
+XLM-RoBERTa,asm_Beng,Bengali,True,1.9032,5.797,0.0,20.0,11.2281,3.0
+XLM-RoBERTa,guj_Gujr,Gujarati,True,1.4237,7.618,0.0,92.0,10.4406,3.0
+XLM-RoBERTa,pan_Guru,Gurmukhi,True,1.5819,7.13,0.0,39.0,8.3495,3.0
+XLM-RoBERTa,ory_Orya,Odia,True,1.4455,8.197,0.0,59.0,6.1851,3.0
+XLM-RoBERTa,tam_Taml,Tamil,True,1.3573,10.195,0.0,92.0,6.175,3.0
+XLM-RoBERTa,tel_Telu,Telugu,True,1.3266,8.76,0.0,60.0,7.7617,3.0
+XLM-RoBERTa,kan_Knda,Kannada,True,1.36,9.052,0.0,42.0,9.6229,3.0
+XLM-RoBERTa,mal_Mlym,Malayalam,True,1.3799,9.758,0.0,69.0,12.7841,3.0
+XLM-RoBERTa,urd_Arab,Perso-Arabic,False,1.2285,6.177,0.0,100.0,0.8462,3.0
+XLM-RoBERTa,snd_Arab,Perso-Arabic,False,1.2894,5.383,0.0,99.0,1.5561,3.0
+XLM-RoBERTa,kas_Arab,Perso-Arabic,False,1.9539,3.848,0.0,34.0,14.1918,3.0
+XLM-RoBERTa,sat_Olck,Ol Chiki,False,1.6564,7.376,0.0,0.0,0.0,3.0
+XLM-RoBERTa,mai_Deva,Devanagari,True,1.5842,6.948,0.0,97.0,6.2039,3.0
+XLM-RoBERTa,san_Deva,Devanagari,True,1.4274,7.981,0.0,99.0,14.0924,3.0
+XLM-RoBERTa,mni_Beng,Bengali,True,2.5963,4.676,0.0,24.0,12.9727,3.0
+XLM-RoBERTa,tha_Thai,Thai,True,1.0865,11.02,0.0,40.0,1.9369,3.0
+XLM-RoBERTa,amh_Ethi,Ethiopic,False,1.3298,5.572,0.0,100.0,0.0,3.0
+IndicBERTv2,hin_Deva,Devanagari,True,1.1804,10.629,0.0,0.0,0.0,3.0
+IndicBERTv2,mar_Deva,Devanagari,True,1.0548,12.538,0.0,0.0,0.0,3.0
+IndicBERTv2,npi_Deva,Devanagari,True,1.0994,11.502,0.0,0.0,0.0,3.0
+IndicBERTv2,ben_Beng,Bengali,True,1.0205,12.542,0.0,0.0,0.0,3.0
+IndicBERTv2,asm_Beng,Bengali,True,1.1455,10.891,0.0,0.0,0.0,3.0
+IndicBERTv2,guj_Gujr,Gujarati,True,1.1765,10.459,0.0,0.0,0.0,3.0
+IndicBERTv2,pan_Guru,Gurmukhi,True,1.2857,9.933,0.0,0.0,0.0,3.0
+IndicBERTv2,ory_Orya,Odia,True,1.1655,11.518,0.0,0.0,0.0,3.0
+IndicBERTv2,tam_Taml,Tamil,True,1.0578,14.826,0.0,0.0,0.0,3.0
+IndicBERTv2,tel_Telu,Telugu,True,1.0745,12.289,0.0,0.0,0.0,3.0
+IndicBERTv2,kan_Knda,Kannada,True,1.1023,12.633,0.0,0.0,0.0,3.0
+IndicBERTv2,mal_Mlym,Malayalam,True,1.1087,13.779,0.0,0.0,0.0,3.0
+IndicBERTv2,urd_Arab,Perso-Arabic,False,1.3686,6.306,0.0,0.0,0.0253,3.0
+IndicBERTv2,snd_Arab,Perso-Arabic,False,1.5491,5.086,0.0,0.0,0.0,3.0
+IndicBERTv2,kas_Arab,Perso-Arabic,False,2.0481,4.164,0.0,0.0,0.0171,3.0
+IndicBERTv2,sat_Olck,Ol Chiki,False,1.9885,6.955,0.0,0.0,0.0,3.0
+IndicBERTv2,mai_Deva,Devanagari,True,1.2391,10.059,0.0,0.0,0.0,3.0
+IndicBERTv2,san_Deva,Devanagari,True,1.3068,9.883,0.0,0.0,0.0,3.0
+IndicBERTv2,mni_Beng,Bengali,True,2.2025,6.255,0.0,0.0,0.0,3.0
+IndicBERTv2,tha_Thai,Thai,True,3.7283,3.662,0.0,0.0,0.0,3.0
+IndicBERTv2,amh_Ethi,Ethiopic,False,1.2451,6.752,0.0,0.0,0.0,3.0

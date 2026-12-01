@@ -1,0 +1,269 @@
+languages:
+  eng_Latn:
+    name: "English"
+    family: "Germanic"
+    script: "Latin"
+    script_code: "Latn"
+    is_indic: false
+    is_brahmic: false
+    unicode_range: null
+    block_base: null
+    fallback_slots: 0
+    keywords: ["english", "eng"]
+
+  # --- Original 12 Brahmic Indic Languages ---
+  hin_Deva:
+    name: "Hindi"
+    family: "Indo-Aryan"
+    script: "Devanagari"
+    script_code: "Deva"
+    is_indic: true
+    is_brahmic: true
+    unicode_range: [0x0900, 0x097F]
+    block_base: 0x0900
+    fallback_slots: 128
+    keywords: ["hindi", "hinglish", "hindustani"]
+
+  mar_Deva:
+    name: "Marathi"
+    family: "Indo-Aryan"
+    script: "Devanagari"
+    script_code: "Deva"
+    is_indic: true
+    is_brahmic: true
+    unicode_range: [0x0900, 0x097F]
+    block_base: 0x0900
+    fallback_slots: 128
+    keywords: ["marathi", "marathiglish"]
+
+  npi_Deva:
+    name: "Nepali"
+    family: "Indo-Aryan"
+    script: "Devanagari"
+    script_code: "Deva"
+    is_indic: true
+    is_brahmic: true
+    unicode_range: [0x0900, 0x097F]
+    block_base: 0x0900
+    fallback_slots: 128
+    keywords: ["nepali", "nepalese"]
+
+  ben_Beng:
+    name: "Bengali"
+    family: "Indo-Aryan"
+    script: "Bengali"
+    script_code: "Beng"
+    is_indic: true
+    is_brahmic: true
+    unicode_range: [0x0980, 0x09FF]
+    block_base: 0x0980
+    fallback_slots: 128
+    keywords: ["bengali", "bangla", "banglish"]
+
+  asm_Beng:
+    name: "Assamese"
+    family: "Indo-Aryan"
+    script: "Bengali"
+    script_code: "Beng"
+    is_indic: true
+    is_brahmic: true
+    unicode_range: [0x0980, 0x09FF]
+    block_base: 0x0980
+    fallback_slots: 128
+    keywords: ["assamese", "asamiya"]
+
+  guj_Gujr:
+    name: "Gujarati"
+    family: "Indo-Aryan"
+    script: "Gujarati"
+    script_code: "Gujr"
+    is_indic: true
+    is_brahmic: true
+    unicode_range: [0x0A80, 0x0AFF]
+    block_base: 0x0A80
+    fallback_slots: 128
+    keywords: ["gujarati", "gujlish"]
+
+  pan_Guru:
+    name: "Punjabi"
+    family: "Indo-Aryan"
+    script: "Gurmukhi"
+    script_code: "Guru"
+    is_indic: true
+    is_brahmic: true
+    unicode_range: [0x0A00, 0x0A7F]
+    block_base: 0x0A00
+    fallback_slots: 128
+    keywords: ["punjabi", "gurmukhi"]
+
+  ory_Orya:
+    name: "Odia"
+    family: "Indo-Aryan"
+    script: "Odia"
+    script_code: "Orya"
+    is_indic: true
+    is_brahmic: true
+    unicode_range: [0x0B00, 0x0B7F]
+    block_base: 0x0B00
+    fallback_slots: 128
+    keywords: ["odia", "oriya"]
+
+  tam_Taml:
+    name: "Tamil"
+    family: "Dravidian"
+    script: "Tamil"
+    script_code: "Taml"
+    is_indic: true
+    is_brahmic: true
+    unicode_range: [0x0B80, 0x0BFF]
+    block_base: 0x0B80
+    fallback_slots: 128
+    keywords: ["tamil", "tanglish"]
+
+  tel_Telu:
+    name: "Telugu"
+    family: "Dravidian"
+    script: "Telugu"
+    script_code: "Telu"
+    is_indic: true
+    is_brahmic: true
+    unicode_range: [0x0C00, 0x0C7F]
+    block_base: 0x0C00
+    fallback_slots: 128
+    keywords: ["telugu", "tenglish"]
+
+  kan_Knda:
+    name: "Kannada"
+    family: "Dravidian"
+    script: "Kannada"
+    script_code: "Knda"
+    is_indic: true
+    is_brahmic: true
+    unicode_range: [0x0C80, 0x0CFF]
+    block_base: 0x0C80
+    fallback_slots: 128
+    keywords: ["kannada", "kanglish"]
+
+  mal_Mlym:
+    name: "Malayalam"
+    family: "Dravidian"
+    script: "Malayalam"
+    script_code: "Mlym"
+    is_indic: true
+    is_brahmic: true
+    unicode_range: [0x0D00, 0x0D7F]
+    block_base: 0x0D00
+    fallback_slots: 128
+    keywords: ["malayalam", "manglish"]
+
+  # --- New FW-4: Non-Brahmic Perso-Arabic Scheduled Indian Languages ---
+  urd_Arab:
+    name: "Urdu"
+    family: "Indo-Aryan"
+    script: "Perso-Arabic"
+    script_code: "Arab"
+    is_indic: true
+    is_brahmic: false
+    unicode_range: [0x0600, 0x06FF]
+    block_base: 0x0600
+    fallback_slots: 256
+    keywords: ["urdu", "roman-urdu"]
+
+  snd_Arab:
+    name: "Sindhi"
+    family: "Indo-Aryan"
+    script: "Perso-Arabic"
+    script_code: "Arab"
+    is_indic: true
+    is_brahmic: false
+    unicode_range: [0x0600, 0x06FF]
+    block_base: 0x0600
+    fallback_slots: 256
+    keywords: ["sindhi"]
+
+  kas_Arab:
+    name: "Kashmiri"
+    family: "Indo-Aryan"
+    script: "Perso-Arabic"
+    script_code: "Arab"
+    is_indic: true
+    is_brahmic: false
+    unicode_range: [0x0600, 0x06FF]
+    block_base: 0x0600
+    fallback_slots: 256
+    keywords: ["kashmiri"]
+
+  # --- New FW-4: Non-Brahmic Indigenous Scheduled Indian Language ---
+  sat_Olck:
+    name: "Santali"
+    family: "Austroasiatic"
+    script: "Ol Chiki"
+    script_code: "Olck"
+    is_indic: true
+    is_brahmic: false
+    unicode_range: [0x1C50, 0x1C7F]
+    block_base: 0x1C50
+    fallback_slots: 48
+    keywords: ["santali", "olchiki"]
+
+  # --- New FW-4: Shared-Script Scheduled / Classical Indian Languages ---
+  mai_Deva:
+    name: "Maithili"
+    family: "Indo-Aryan"
+    script: "Devanagari"
+    script_code: "Deva"
+    is_indic: true
+    is_brahmic: true
+    unicode_range: [0x0900, 0x097F]
+    block_base: 0x0900
+    fallback_slots: 128
+    keywords: ["maithili"]
+
+  san_Deva:
+    name: "Sanskrit"
+    family: "Indo-Aryan"
+    script: "Devanagari"
+    script_code: "Deva"
+    is_indic: true
+    is_brahmic: true
+    unicode_range: [0x0900, 0x097F]
+    block_base: 0x0900
+    fallback_slots: 128
+    keywords: ["sanskrit", "samskritam"]
+
+  mni_Beng:
+    name: "Manipuri"
+    family: "Sino-Tibetan"
+    script: "Bengali"
+    script_code: "Beng"
+    is_indic: true
+    is_brahmic: true
+    unicode_range: [0x0980, 0x09FF]
+    block_base: 0x0980
+    fallback_slots: 128
+    keywords: ["manipuri", "meitei"]
+
+  # --- New FW-4: Cross-Regional Global Script Generalization ---
+  tha_Thai:
+    name: "Thai"
+    family: "Kra-Dai"
+    script: "Thai"
+    script_code: "Thai"
+    is_indic: false
+    is_brahmic: true
+    unicode_range: [0x0E00, 0x0E7F]
+    block_base: 0x0E00
+    fallback_slots: 128
+    keywords: ["thai"]
+
+  amh_Ethi:
+    name: "Amharic"
+    family: "Afro-Asiatic"
+    script: "Ethiopic"
+    script_code: "Ethi"
+    is_indic: false
+    is_brahmic: false
+    unicode_range: [0x1200, 0x137F]
+    block_base: 0x1200
+    fallback_slots: 384
+    keywords: ["amharic", "ethiopic"]

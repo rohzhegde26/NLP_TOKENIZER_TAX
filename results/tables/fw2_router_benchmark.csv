@@ -1,0 +1,12 @@
+cluster,language,n_sentences,baseline_heuristic_acc_pct,learned_router_acc_pct,delta_acc_pct,p50_latency_ms,p95_latency_ms,eng_flores_fp_pct,eng_belebele_fp_pct,codemix_stripped_recall_pct,codemix_stripped_heuristic_pct
+Deva,hin_Deva,1012,100.0,93.58,-6.42,0.5236,1.1454,0.099,0.0,100.0,0.0
+Deva,mar_Deva,1012,0.0,99.9,99.9,0.5236,1.1454,0.099,0.0,100.0,0.0
+Deva,npi_Deva,1012,0.0,99.51,99.51,0.5236,1.1454,0.099,0.0,100.0,0.0
+Deva,mai_Deva,1012,0.0,98.72,98.72,0.5236,1.1454,0.099,0.0,100.0,0.0
+Deva,san_Deva,1012,0.0,100.0,100.0,0.5236,1.1454,0.099,0.0,100.0,0.0
+Beng,ben_Beng,1012,100.0,100.0,0.0,0.5236,1.1454,0.099,0.0,100.0,0.0
+Beng,asm_Beng,1012,0.0,99.9,99.9,0.5236,1.1454,0.099,0.0,100.0,0.0
+Beng,mni_Beng,1012,0.0,100.0,100.0,0.5236,1.1454,0.099,0.0,100.0,0.0
+Arab,urd_Arab,1012,0.0,99.9,99.9,0.5236,1.1454,0.099,0.0,100.0,0.0
+Arab,snd_Arab,1012,0.0,100.0,100.0,0.5236,1.1454,0.099,0.0,100.0,0.0
+Arab,kas_Arab,1012,0.0,99.7,99.7,0.5236,1.1454,0.099,0.0,100.0,0.0

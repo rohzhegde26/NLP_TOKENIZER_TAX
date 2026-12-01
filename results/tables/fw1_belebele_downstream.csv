@@ -1,0 +1,14 @@
+language,base_bel_b96_pct,dense_adapted_bel_b96_pct,sparse_indic_bel_b96_pct,base_bel_full_pct,dense_adapted_bel_full_pct,sparse_indic_bel_full_pct
+eng_Latn,73.0,69.0,53.0,79.0,75.0,72.0
+hin_Deva,28.0,28.0,26.0,46.0,42.0,25.0
+mar_Deva,26.0,26.0,31.0,40.0,37.0,28.0
+npi_Deva,26.0,27.0,28.0,31.0,36.0,32.0
+ben_Beng,22.0,23.0,27.0,37.0,42.0,28.0
+asm_Beng,24.0,26.0,26.0,33.0,35.0,30.0
+guj_Gujr,22.0,23.0,28.0,35.0,35.0,26.0
+pan_Guru,25.0,27.0,26.0,30.0,26.0,29.0
+ory_Orya,25.0,26.0,23.0,38.0,31.0,26.0
+tam_Taml,28.0,24.0,33.0,43.0,42.0,32.0
+tel_Telu,18.0,19.0,28.0,22.0,20.0,27.0
+kan_Knda,27.0,21.0,31.0,33.0,26.0,30.0
+mal_Mlym,19.0,21.0,29.0,25.0,30.0,28.0
