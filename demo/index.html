@@ -689,7 +689,7 @@
       </div>
       <h1 class="academic-title">The Tokenizer Tax & SPARSE-INDIC: Quantifying Downstream Costs for Indian Languages</h1>
       <p class="academic-subtitle">
-        An interactive empirical audit of cross-lingual fertility, akshara boundary preservation, and active-routed vocabulary sparsity across 12 Indic languages and 13 modern tokenization paradigms.
+        An interactive empirical audit of cross-lingual fertility, akshara boundary preservation, active-routed vocabulary sparsity, learned shared-script routing, 21-language generalization, and end-to-end GPU LLM adaptation across 13 scripts and 13 modern tokenization paradigms.
       </p>
       <div class="authors-line">
         Rohit Ajit Bharadwaj, Rohith P Hegde, S Sachithananthan, Saket M — School of Computer Science & Engineering, RV University, Bengaluru, India
@@ -698,6 +698,7 @@
       <nav class="academic-nav">
         <button class="academic-nav-btn active" onclick="switchAcademicTab('tab-breakdown', this)">Interactive Syllable Breakdown</button>
         <button class="academic-nav-btn" onclick="switchAcademicTab('tab-scorecard-acad', this)">Master Scorecard Table</button>
+        <button class="academic-nav-btn" onclick="switchAcademicTab('tab-phase3-acad', this)">Phase 3: Future Works (FW 1, 2, 4, 7)</button>
         <button class="academic-nav-btn" onclick="switchAcademicTab('tab-figures-acad', this)">Publication Exhibits (Paper Figures)</button>
         <a href="https://github.com/rohzhegde26/NLP_TOKENIZER_TAX/tree/idea-2" target="_blank" style="margin-left: auto; text-decoration: none; color: var(--academic-blue); font-size: 0.85rem; font-weight: 600; padding: 0.65rem 0;">View GitHub Source ↗</a>
       </nav>
@@ -710,8 +711,8 @@
     <div class="summary-strip">
       <div class="summary-card">
         <div class="summary-label">FLOP Reduction</div>
-        <div class="summary-value highlight">69.16%</div>
-        <div class="summary-desc">Active LM-Head projection saving</div>
+        <div class="summary-value highlight">69.16% → 80.30%</div>
+        <div class="summary-desc">12-bank (69.2%) / 21-bank (80.3%)</div>
       </div>
       <div class="summary-card">
         <div class="summary-label">Mean Indic Parity (P_L)</div>
@@ -740,7 +741,7 @@
 
       <!-- Scenario Selector -->
       <div class="scenario-strip-header">
-        <h2 class="scenario-title">Empirical Benchmark Probes (16 Multi-Lingual Scenarios)</h2>
+        <h2 class="scenario-title">Empirical Benchmark Probes (20 Multi-Lingual Scenarios • Phase 1–3)</h2>
         <span id="acad-category-badge" style="font-size: 0.78rem; text-transform: uppercase; font-weight: 700; color: var(--academic-blue);">Orthographic Aksharas</span>
       </div>
 
@@ -935,13 +936,179 @@
           </tbody>
         </table>
       </div>
+
+      <div class="scenario-strip-header" style="margin-top: 2rem;">
+        <h2 class="scenario-title">Phase 3 FW-4: Extended 21-Language, 13-Script Summary</h2>
+        <span style="font-size: 0.8rem; color: var(--text-dim);">Evaluated on 21,252 FLORES-200 Devtest Sentences (incl. Perso-Arabic, Ol Chiki, Thai, Ethiopic)</span>
+      </div>
+
+      <div class="table-card">
+        <table class="academic-table" id="acad-fw4-scorecard-table">
+          <thead>
+            <tr>
+              <th>Tokenizer</th>
+              <th>Total Vocab</th>
+              <th>Active Vocab</th>
+              <th>FLOP Red. (%)</th>
+              <th>Mean Parity (21-Lang)</th>
+              <th>Non-Brahmic Parity</th>
+              <th>Gini (21-Lang)</th>
+              <th>Bytes/Tok</th>
+              <th>R_byte (%)</th>
+              <th>Lossless (%)</th>
+              <th>Split Graphemes (%)</th>
+              <th>OOV Cost</th>
+            </tr>
+          </thead>
+          <tbody id="acad-fw4-scorecard-tbody">
+            <!-- Populated via JS -->
+          </tbody>
+        </table>
+      </div>
     </div>
 
-    <!-- TAB 3: FIGURES -->
+    <!-- TAB 3: PHASE 3 FUTURE WORKS -->
+    <div id="tab-phase3-acad" class="section-tab">
+      <div class="scenario-strip-header">
+        <h2 class="scenario-title">Phase 3: Extended Research & End-to-End GPU Validation (FW-1, FW-2, FW-4, FW-7)</h2>
+        <span style="font-size: 0.8rem; color: var(--text-dim);">Evaluated locally & on Google Colab Pro GPU (<code>NVIDIA L4</code> / <code>A100</code>)</span>
+      </div>
+
+      <!-- Phase 3 KPI Strip -->
+      <div class="summary-strip" style="margin-bottom: 1.75rem;">
+        <div class="summary-card">
+          <div class="summary-label">FW-4: 21-Lang Sparsity</div>
+          <div class="summary-value highlight">80.30%</div>
+          <div class="summary-desc">204,032 total → 40,192 active</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-label">FW-2: Router Accuracy</div>
+          <div class="summary-value highlight">99.20%</div>
+          <div class="summary-desc">p50 = 0.524 ms (vs 18.18% heur.)</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-label">FW-7: 14B Causal Tax</div>
+          <div class="summary-value" style="color: var(--coral-red);">+23.71%</div>
+          <div class="summary-desc">Truncated CoT collapses to 10.3%</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-label">FW-1: Qwen2.5-1.5B Gain</div>
+          <div class="summary-value highlight">+3.75%</div>
+          <div class="summary-desc">28.00% vs 24.25% Dense LoRA</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-label">FW-1: Live Bank Swap</div>
+          <div class="summary-value highlight">7.63 ms</div>
+          <div class="summary-desc">&lt;SWITCH:hin_Deva&gt; • 0 leakage</div>
+        </div>
+      </div>
+
+      <!-- FW-1 & FW-7 Dual Diagnostic Cards -->
+      <div class="academic-diagnostic" style="margin-bottom: 1.75rem;">
+        <h3 class="diagnostic-heading">FW-1: End-to-End Continual Adaptation of Qwen2.5-1.5B (NVIDIA L4 GPU)</h3>
+        <div class="diag-cols">
+          <div class="diag-col-box">
+            <div class="diag-subheading">Two-Stage Adaptation & Subspace Ablation</div>
+            <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
+              Transplanted SPARSE-INDIC onto <code>Qwen/Qwen2.5-1.5B</code> (d=1536) with active-bank sparse cross-entropy (450 steps embed+head warmup + 600 steps joint LoRA r=32 on 12,000 Wikipedia paragraphs + 25% English replay).
+              <br><br>
+              <strong>Belebele (B=96):</strong> SPARSE-INDIC achieves <strong>28.00%</strong> mean Indic accuracy vs. <strong>24.25%</strong> Matched-Compute Dense LoRA (<strong>+3.75%</strong>) and <strong>24.17%</strong> Base Qwen2.5-1.5B (<strong>+3.83%</strong>).
+              <br>
+              <strong>Subspace Init Ablation:</strong> <code>PanIndicSubspace</code> cuts zero-shot BPB from <strong>2.1272</strong> (random) to <strong>1.5531</strong>, reaching <strong>1.0646 BPB</strong> overall, with <strong>7.63 ms</strong> live bank swapping and <strong>1.34×</strong> Kannada wall-clock speedup.
+            </p>
+          </div>
+          <div class="diag-col-box" style="text-align: center;">
+            <img src="figures/fw1_llm_adaptation_results.png" alt="FW-1 LLM Adaptation Results" style="max-width: 100%; max-height: 290px; object-fit: contain; cursor: zoom-in;" onclick="openAcadZoom(this.src)">
+            <div style="font-size: 0.75rem; color: var(--text-dim); margin-top: 0.4rem;">Click to zoom: FW-1 Adaptation, BPB, & Belebele Results</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FW-2: Learned Router Table & Figure -->
+      <div class="academic-diagnostic" style="margin-bottom: 1.75rem;">
+        <h3 class="diagnostic-heading">FW-2: Learned Sub-Millisecond Shared-Script & Code-Mixed Router</h3>
+        <div class="diag-cols" style="margin-bottom: 1.25rem;">
+          <div class="diag-col-box">
+            <div class="diag-subheading">Shared-Script & Code-Mix Disambiguation</div>
+            <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
+              Replaces naive Unicode-block defaults with character 2–4 gram Naive Bayes disambiguators trained strictly on FLORES <code>dev</code> splits.
+              <br><br>
+              • <strong>11,132 Shared-Script Sentences:</strong> <strong>99.20%</strong> mean accuracy (vs. <strong>18.18%</strong> heuristic) at <strong>p50 = 0.524 ms</strong>.<br>
+              • <strong>English Rejection:</strong> <strong>0.00%</strong> FP on English Belebele (0/900) &amp; <strong>0.10%</strong> on FLORES.<br>
+              • <strong>Romanized Code-Mix Recall:</strong> <strong>100.0%</strong> (14/14) even with baseline keywords stripped (vs. 0.0% heuristic).<br>
+              • <strong>Parity Saved:</strong> Eliminates <strong>25.8%–51.9%</strong> excess tokens from misrouting.
+            </p>
+          </div>
+          <div class="diag-col-box" style="text-align: center;">
+            <img src="figures/fw2_router_disambiguation.png" alt="FW-2 Router Disambiguation" style="max-width: 100%; max-height: 270px; object-fit: contain; cursor: zoom-in;" onclick="openAcadZoom(this.src)">
+            <div style="font-size: 0.75rem; color: var(--text-dim); margin-top: 0.4rem;">Click to zoom: FW-2 Shared-Script Accuracy & Latency</div>
+          </div>
+        </div>
+        <div class="table-card" style="margin-bottom: 0;">
+          <table class="academic-table">
+            <thead>
+              <tr>
+                <th>Script Cluster</th>
+                <th>Language</th>
+                <th>Misrouted Default Bank</th>
+                <th>Parity if Misrouted</th>
+                <th>Parity Properly Routed</th>
+                <th>Parity Tax Eliminated</th>
+                <th>Token Reduction (%)</th>
+              </tr>
+            </thead>
+            <tbody id="acad-fw2-tbody">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- FW-7: Multi-Scale Causal Scaling Table & Figure -->
+      <div class="academic-diagnostic" style="margin-bottom: 1.75rem;">
+        <h3 class="diagnostic-heading">FW-7: Multi-Scale Causal Audit (0.5B → 14B) & Generative CoT Output Tax</h3>
+        <div class="diag-cols" style="margin-bottom: 1.25rem;">
+          <div class="diag-col-box">
+            <div class="diag-subheading">Scaling Amplifies the Tokenizer Tax (5,000-Resample Paired Bootstrap)</div>
+            <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
+              Evaluated 5 ungated models across 15 Belebele languages (2,100 Indic items/model). The causal truncation gap grows monotonically across a <strong>28× parameter sweep</strong> (<code>+2.33%</code> at 0.5B → <code>+23.71%</code> at 14B, p &lt; 0.0001).
+              <br><br>
+              <strong>Generative CoT Output-Cap Tax (Qwen2.5-7B-Instruct):</strong> Under an equal 64-token output cap, English achieves <strong>96.7%</strong> accuracy (<strong>0.0%</strong> premature truncation, 0.41 s), whereas Indic languages suffer <strong>87.2% premature truncation</strong> and collapse to <strong>10.3%</strong> accuracy—recovering to <strong>48.1% (+37.8 pp)</strong> under parity-scaled caps at <strong>4.0×–11.2×</strong> latency.
+            </p>
+          </div>
+          <div class="diag-col-box" style="text-align: center;">
+            <img src="figures/fw7_causal_scaling_and_output_tax.png" alt="FW-7 Causal Scaling and Output Tax" style="max-width: 100%; max-height: 270px; object-fit: contain; cursor: zoom-in;" onclick="openAcadZoom(this.src)">
+            <div style="font-size: 0.75rem; color: var(--text-dim); margin-top: 0.4rem;">Click to zoom: FW-7 Causal Scaling & CoT Output Tax</div>
+          </div>
+        </div>
+        <div class="table-card" style="margin-bottom: 0;">
+          <table class="academic-table">
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Params (B)</th>
+                <th>Fixed Budget</th>
+                <th>Eng Acc (%)</th>
+                <th>Indic Equal-Token (%)</th>
+                <th>Indic Equal-Content (%)</th>
+                <th>Δ Truncation (%)</th>
+                <th>95% Bootstrap CI</th>
+                <th>p-value</th>
+              </tr>
+            </thead>
+            <tbody id="acad-fw7-tbody">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: FIGURES -->
     <div id="tab-figures-acad" class="section-tab">
       <div class="scenario-strip-header">
-        <h2 class="scenario-title">Publication Exhibits from Research Paper</h2>
-        <span style="font-size: 0.8rem; color: var(--text-dim);">Directly extracted from <code>nlp_paper-2.pdf</code></span>
+        <h2 class="scenario-title">Publication Exhibits from Research Paper & Phase 3</h2>
+        <span style="font-size: 0.8rem; color: var(--text-dim);">Extracted from <code>nlp_paper-2.pdf</code> &amp; Phase 3 GPU Evaluations</span>
       </div>
 
       <div class="scenario-pills-wrap" id="acad-figures-tabs">
@@ -1001,6 +1168,7 @@
 
       renderAcadPresets();
       renderAcadScorecard();
+      renderAcadPhase3();
       renderAcadFiguresTabs();
       loadAcadProbe(0);
       setupAcadEditor();
@@ -1023,7 +1191,7 @@
       const probe = DATA.probes[idx];
       const pInfo = probe.probe_info;
 
-      document.querySelectorAll(".scenario-pill").forEach((el, i) => {
+      document.querySelectorAll("#acad-presets-container .scenario-pill").forEach((el, i) => {
         el.classList.toggle("active", i === idx);
       });
 
@@ -1070,6 +1238,7 @@
       const alertMsg = document.getElementById("acad-rival-alert-msg");
       if (rData.broken_aksharas_count > 0) {
         alertMsg.innerText = `⚠️ ${rData.broken_aksharas_count} Broken Aksharas (${rData.single_byte_count} Byte Fallbacks)`;
+        alertMsg.style.color = "var(--coral-red)";
       } else {
         alertMsg.innerText = `✅ Aksharas Intact`;
         alertMsg.style.color = "var(--sage-green)";
@@ -1137,6 +1306,72 @@
         `;
         tbody.appendChild(tr);
       });
+
+      const fw4Tbody = document.getElementById("acad-fw4-scorecard-tbody");
+      if (fw4Tbody && DATA.phase3 && DATA.phase3.fw4_summary) {
+        fw4Tbody.innerHTML = "";
+        DATA.phase3.fw4_summary.forEach(r => {
+          const tr = document.createElement("tr");
+          if (r["tokenizer"].includes("SPARSE-INDIC")) tr.className = "row-highlight-ours";
+          tr.innerHTML = `
+            <td><strong>${r["tokenizer"]}</strong></td>
+            <td>${r["total_vocab"].toLocaleString()}</td>
+            <td>${r["active_vocab"].toLocaleString()}</td>
+            <td>${r["flop_reduction_pct"] > 0 ? r["flop_reduction_pct"].toFixed(2) + '%' : '0.0%'}</td>
+            <td>${r["mean_parity_21lang"].toFixed(3)}×</td>
+            <td>${r["mean_parity_non_brahmic"].toFixed(3)}×</td>
+            <td>${r["gini_21lang"].toFixed(4)}</td>
+            <td>${r["mean_bytes_per_token"].toFixed(2)}</td>
+            <td>${r["mean_r_byte_pct"].toFixed(2)}%</td>
+            <td>${r["mean_lossless_pct"].toFixed(1)}%</td>
+            <td>${r["mean_split_grapheme_pct"] === 0 ? '<strong>0.00%</strong>' : r["mean_split_grapheme_pct"].toFixed(2) + '%'}</td>
+            <td>${r["mean_oov_tok_per_char"].toFixed(1)}</td>
+          `;
+          fw4Tbody.appendChild(tr);
+        });
+      }
+    }
+
+    function renderAcadPhase3() {
+      if (!DATA.phase3) return;
+      const fw2Tbody = document.getElementById("acad-fw2-tbody");
+      if (fw2Tbody && DATA.phase3.fw2_misrouting) {
+        fw2Tbody.innerHTML = "";
+        DATA.phase3.fw2_misrouting.forEach(r => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${r["cluster"]}</td>
+            <td><code>${r["language"]}</code></td>
+            <td><code>${r["misrouted_bank"]}</code></td>
+            <td style="color: var(--coral-red);">${r["parity_if_misrouted"].toFixed(3)}×</td>
+            <td style="color: var(--sage-green); font-weight: 600;">${r["parity_if_properly_routed"].toFixed(3)}×</td>
+            <td><strong>-${r["parity_tax_eliminated"].toFixed(3)}×</strong></td>
+            <td style="color: var(--sage-green); font-weight: 600;">-${r["token_reduction_pct"].toFixed(2)}%</td>
+          `;
+          fw2Tbody.appendChild(tr);
+        });
+      }
+
+      const fw7Tbody = document.getElementById("acad-fw7-tbody");
+      if (fw7Tbody && DATA.phase3.fw7_scaling) {
+        fw7Tbody.innerHTML = "";
+        DATA.phase3.fw7_scaling.forEach(r => {
+          const tr = document.createElement("tr");
+          const pStr = r["p_value"] === 0 ? '< 0.0001' : r["p_value"].toFixed(4);
+          tr.innerHTML = `
+            <td><strong>${r["model"]}</strong></td>
+            <td>${r["params_b"]}B</td>
+            <td>B=${r["fixed_budget"]}</td>
+            <td>${r["eng_acc_pct"].toFixed(2)}%</td>
+            <td>${r["indic_acc_equal_token_pct"].toFixed(2)}%</td>
+            <td>${r["indic_acc_equal_content_pct"].toFixed(2)}%</td>
+            <td style="color: ${r["delta_truncation_pct"] > 0 ? 'var(--coral-red)' : 'var(--text-muted)'}; font-weight: 600;">${r["delta_truncation_pct"] >= 0 ? '+' : ''}${r["delta_truncation_pct"].toFixed(2)}%</td>
+            <td>[${r["ci_lower_pct"].toFixed(2)}%, ${r["ci_upper_pct"].toFixed(2)}%]</td>
+            <td><code>${pStr}</code></td>
+          `;
+          fw7Tbody.appendChild(tr);
+        });
+      }
     }
 
     function renderAcadFiguresTabs() {
@@ -1153,6 +1388,9 @@
 
     function loadAcadFig(idx) {
       activeFigIdx = idx;
+      document.querySelectorAll("#acad-figures-tabs .scenario-pill").forEach((el, i) => {
+        el.classList.toggle("active", i === idx);
+      });
       const fig = DATA.figures[idx];
       document.getElementById("acad-fig-img").src = "figures/" + fig.filename;
       document.getElementById("acad-fig-badge").innerText = fig.badge;

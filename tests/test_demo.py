@@ -26,7 +26,7 @@ def test_demo_data_integrity():
 
     # 1. Probes
     probes = data.get("probes", [])
-    assert len(probes) >= 16, f"Expected >= 16 probes, found {len(probes)}"
+    assert len(probes) >= 20, f"Expected >= 20 probes (Phase 1-3), found {len(probes)}"
 
     required_tokenizers = [
         "sparse_indic", "cl100k_base", "o200k_base", "qwen2_5", "qwen3_5",
@@ -49,27 +49,29 @@ def test_demo_data_integrity():
 
     # 3. Figures & Paper Graphs
     figures = data.get("figures", [])
-    assert len(figures) >= 8, f"Expected >= 8 figures, got {len(figures)}"
+    assert len(figures) >= 12, f"Expected >= 12 figures (Phase 1-3), got {len(figures)}"
     for fig in figures:
         fn = fig["filename"]
         img_path = FIGURES_DIR / fn
         assert img_path.exists(), f"Figure file '{fn}' does not exist in {FIGURES_DIR}"
         assert img_path.stat().st_size > 10000, f"Figure '{fn}' is corrupted or empty"
 
+    # 4. Phase 3 Future Works Payload
+    phase3 = data.get("phase3", {})
+    assert "fw1_summary" in phase3
+    assert len(phase3.get("fw2_misrouting", [])) >= 8
+    assert len(phase3.get("fw4_summary", [])) >= 6
+    assert len(phase3.get("fw7_scaling", [])) >= 10
+
 
 def test_demo_html_components():
-    """Verify index.html and style variants contain essential DOM elements and functions."""
+    """Verify index.html contains essential DOM elements and functions."""
     html_text = DEMO_HTML.read_text(encoding="utf-8")
     assert 'data/demo_data.js' in html_text
-    # index.html is Style 2 (Editorial Academic default)
-    assert 'id="acad-input-text"' in html_text or 'id="main-text-input"' in html_text
-    assert 'id="acad-sparse-stream"' in html_text or 'id="sparse-token-stream"' in html_text
-    assert 'id="acad-rival-stream"' in html_text or 'id="rival-token-stream"' in html_text
-    assert 'id="acad-scorecard-tbody"' in html_text or 'id="scorecard-tbody"' in html_text
-
-    # Also verify glassmorphism.html exists and has original elements
-    glass_html = DEMO_DIR / "glassmorphism.html"
-    if glass_html.exists():
-        g_text = glass_html.read_text(encoding="utf-8")
-        assert 'id="main-text-input"' in g_text
-        assert 'id="sparse-token-stream"' in g_text
+    assert 'id="acad-input-text"' in html_text
+    assert 'id="acad-sparse-stream"' in html_text
+    assert 'id="acad-rival-stream"' in html_text
+    assert 'id="acad-scorecard-tbody"' in html_text
+    assert 'id="acad-fw4-scorecard-tbody"' in html_text
+    assert 'id="acad-fw2-tbody"' in html_text
+    assert 'id="acad-fw7-tbody"' in html_text

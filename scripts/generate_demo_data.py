@@ -31,6 +31,7 @@ sys.path.insert(0, str(REPO_ROOT))
 from data.loader import get_flores_sentences
 from src.audit.intrinsic_metrics import BaseTokenizerWrapper
 from src.sparse_indic.brahmic_fallback import BRAHMIC_BASES, encode_brahmic_oov_char
+from src.sparse_indic.extended_tokenizer import ExtendedSparseIndicTokenizer
 from src.sparse_indic.pretokenizer import is_bare_dependent_char
 from src.sparse_indic.scaffold_bpe import (
     LanguageBank,
@@ -41,8 +42,12 @@ from src.sparse_indic.scaffold_bpe import (
 
 CORE_PATH = REPO_ROOT / "data" / "core_vocab.json"
 BANKS_DIR = REPO_ROOT / "data" / "sparse_indic_banks"
+EXT_CORE_PATH = REPO_ROOT / "data" / "core_vocab_extended.json"
+EXT_BANKS_DIR = REPO_ROOT / "data" / "sparse_indic_extended_banks"
 SCORECARD_PATH = REPO_ROOT / "results" / "tables" / "phase2_master_scorecard.csv"
+TABLES_DIR = REPO_ROOT / "results" / "tables"
 OUTPUT_PATH = REPO_ROOT / "demo" / "data" / "demo_data.json"
+OUTPUT_JS_PATH = REPO_ROOT / "demo" / "data" / "demo_data.js"
 
 
 def load_sparse_indic_tokenizer() -> SparseIndicTokenizer:
@@ -231,6 +236,50 @@ PROBES = [
         "text": "ನೀವು ನಾಳೆ ಊರಿಗೆ ಹೋಗ್ತೀರಾ ಅಥವಾ ಇಲ್ಲೇ ಇರ್ತೀರಾ?",
         "description": "SuperBPE heavily memorizes formal collocations, compressing formal news text to 0.9 tok/word, but catastrophically explodes to 2.4 tok/word on conversational speech (147% drift). SPARSE-INDIC limits merges to single words, keeping drift to 7.69%.",
         "failure_target": "SuperBPE (2025 Multi-Word) domain collapse."
+    },
+    {
+        "id": "urd_arab_extended",
+        "language_name": "Urdu (Perso-Arabic • FW-4)",
+        "lang_code": "urd_Arab",
+        "family": "Indo-Aryan (Perso-Arabic)",
+        "category": "Phase 3 FW-4: Non-Brahmic Perso-Arabic Script",
+        "english": "\"We now have 4-month-old mice that are non-diabetic that used to be diabetic,\" he added.",
+        "text": "انہوں نے مزید بتایا کہ، \"اب ہمارے پاس غیر ذیابیس والے 4 مہینے کی عمر کے چوہے ہیں جنہیں شوگر ہوجایا کرتا تھا۔\"",
+        "description": "Phase 3 FW-4 extension to Perso-Arabic script (Urdu, Sindhi, Kashmiri) using multi-script diacritic guards and 384-token Script-Relative Fallback. Achieves 1.100× parity vs 5.16× non-Brahmic mean in o200k_base.",
+        "failure_target": "OpenAI cl100k, o200k_base (5.16× non-Brahmic parity), and Qwen 2.5."
+    },
+    {
+        "id": "sat_olck_extended",
+        "language_name": "Santali (Ol Chiki • FW-4)",
+        "lang_code": "sat_Olck",
+        "family": "Austroasiatic (Ol Chiki)",
+        "category": "Phase 3 FW-4: Low-Resource Non-Brahmic Script",
+        "english": "\"We now have 4-month-old mice that are non-diabetic that used to be diabetic,\" he added.",
+        "text": "⁣ᱩᱱᱤ ᱞᱟᱹᱭ ᱠᱮᱜ-ᱟᱭ, \"ᱟᱞᱮ ᱴᱷᱮᱱ ᱔ ᱪᱟᱸᱫᱚ ᱨᱤᱱᱤᱡ ᱜᱩᱰᱩ ᱢᱮᱱᱟᱭᱟ ᱡᱟᱦᱟᱸᱭ ᱫᱚ ᱵᱟᱭ ᱰᱟᱭᱵᱮᱴᱤᱥᱟ ᱩᱱᱤ ᱯᱩᱭᱞᱩ ᱰᱟᱭᱵᱮᱴᱤᱥ ᱛᱟᱦᱮᱸᱠᱟᱱᱟ᱾\"",
+        "description": "Phase 3 FW-4 evaluation on Ol Chiki (Santali), an official Schedule-8 non-Brahmic Indian script where legacy tokenizers suffer 3-byte UTF-8 decomposition on nearly every character. SPARSE-INDIC Extended achieves 1.129× parity and 1.0 tok/char OOV fallback.",
+        "failure_target": "All baseline tokenizers (cl100k, o200k, Qwen2.5, IndicBERTv2) exhibiting 3.0 tok/char OOV cost and massive inflation."
+    },
+    {
+        "id": "san_deva_router",
+        "language_name": "Sanskrit (Devanagari • FW-2)",
+        "lang_code": "san_Deva",
+        "family": "Indo-Aryan (Shared Script)",
+        "category": "Phase 3 FW-2: Learned Shared-Script Disambiguation",
+        "english": "\"We now have 4-month-old mice that are non-diabetic that used to be diabetic,\" he added.",
+        "text": "\"अस्मत्समीपे केचन 4 मासवर्षिणः मधुमेहहीनाः मूषकाः सन्ति ये पूर्वं मधुमेहग्रस्ताः आसन्,\" सः पुनरवदत्।",
+        "description": "Phase 3 FW-2: Devanagari is shared across Hindi, Marathi, Nepali, Maithili, and Sanskrit. A naive Unicode-block router misroutes Sanskrit to hin_Deva (1.766× parity). Our learned 2–4 gram router routes Sanskrit with 100.0% accuracy in 0.52 ms, cutting 30.93% excess tokens (1.220×).",
+        "failure_target": "Heuristic Unicode-block routers (0% accuracy on non-Hindi Devanagari) and dense BPE tokenizers."
+    },
+    {
+        "id": "tha_thai_global",
+        "language_name": "Thai (Thai Script • FW-4)",
+        "lang_code": "tha_Thai",
+        "family": "Kra-Dai (Global Brahmic)",
+        "category": "Phase 3 FW-4: Cross-Regional Script Generalization",
+        "english": "\"We now have 4-month-old mice that are non-diabetic that used to be diabetic,\" he added.",
+        "text": "“ขณะนี้เรามีหนูอายุ 4 เดือนที่ไม่เป็นโรคเบาหวานซึ่งแต่ก่อนเคยเป็น” เขากล่าวเพิ่มเติม",
+        "description": "Phase 3 FW-4 tests cross-regional generalization beyond South Asia on unspaced Thai script. SPARSE-INDIC Extended achieves 1.054× parity with 0.00% split graphemes while keeping active GPU vocab fixed at 40,192 (80.30% FLOP reduction).",
+        "failure_target": "OpenAI cl100k, o200k_base, and Qwen 2.5 on unspaced Southeast Asian Brahmic scripts."
     }
 ]
 
@@ -251,7 +300,7 @@ def classify_token_piece(
     detail = ""
 
     if is_sparse and sparse_tok is not None:
-        if tok_piece.startswith("<BRAHMIC_0x"):
+        if tok_piece.startswith("<BRAHMIC_0x") or tok_piece.startswith("<SCRIPT_"):
             is_fallback = True
             category = "brahmic_fallback"
             detail = f"Script-Relative 1-Byte Fallback ({tok_piece})"
@@ -316,9 +365,13 @@ def main() -> None:
     print("Generating Comprehensive Data for Interactive Tokenizer Demo...")
     print("=" * 70)
 
-    # 1. Load SPARSE-INDIC
+    # 1. Load SPARSE-INDIC (12-bank core + 21-bank Extended)
     print("Loading SPARSE-INDIC Tokenizer...")
     sparse_tok = load_sparse_indic_tokenizer()
+    ext_tok = None
+    if EXT_CORE_PATH.exists() and EXT_BANKS_DIR.exists():
+        print("Loading SPARSE-INDIC Extended (21-Lang) Tokenizer...")
+        ext_tok = ExtendedSparseIndicTokenizer.load_from_dir(EXT_CORE_PATH, EXT_BANKS_DIR)
 
     # 2. Load Tokenizers Config
     with open(REPO_ROOT / "configs" / "tokenizers.yaml", "r", encoding="utf-8") as f:
@@ -474,18 +527,20 @@ def main() -> None:
         }
 
         # --- A. SPARSE-INDIC ---
-        s_tids = sparse_tok.encode(text, lang_code=lang)
+        use_ext = ext_tok is not None and lang not in sparse_tok.banks and lang != "eng_Latn"
+        active_tok = ext_tok if use_ext else sparse_tok
+        s_tids = active_tok.encode(text, lang_code=lang)
         s_tokens_info = []
         for tid in s_tids:
-            if tid < len(sparse_tok.core_vocab):
-                piece = sparse_tok.id_to_core.get(tid, "")
+            if tid < len(active_tok.core_vocab):
+                piece = active_tok.id_to_core.get(tid, "")
             else:
                 piece = ""
-                for l_k, off in sparse_tok.bank_offsets.items():
-                    if off <= tid < off + len(sparse_tok.banks[l_k].vocab):
-                        piece = sparse_tok.banks[l_k].vocab[tid - off]
+                for l_k, off in active_tok.bank_offsets.items():
+                    if off <= tid < off + len(active_tok.banks[l_k].vocab):
+                        piece = active_tok.banks[l_k].vocab[tid - off]
                         break
-            c_info = classify_token_piece(piece, tid, "SPARSE-INDIC", is_sparse=True, sparse_tok=sparse_tok, lang_code=lang)
+            c_info = classify_token_piece(piece, tid, "SPARSE-INDIC", is_sparse=True, sparse_tok=active_tok, lang_code=lang)
             s_tokens_info.append(c_info)
 
         s_tok_count = len(s_tids)
@@ -504,7 +559,7 @@ def main() -> None:
             "broken_aksharas_count": 0,
             "single_byte_count": 0,
             "active_vocab": 40192,
-            "flop_reduction": 69.16,
+            "flop_reduction": 80.30 if use_ext else 69.16,
             "tpot_latency_ms": 13.90,
             "cost_per_1m_words_usd": s_cost_per_1m_words,
             "effective_context_words": s_ctx_util_w2048,
@@ -688,24 +743,82 @@ def main() -> None:
             "badge": "Paper Table",
             "description": "Published Table III providing the complete 12-metric head-to-head scorecard across all evaluated baseline tokenizers, multi-word models, and SPARSE-INDIC.",
             "impact": "Formal proof that SPARSE-INDIC satisfies all 11 Definition of Done engineering criteria."
+        },
+        {
+            "id": "fw1_llm_adaptation",
+            "title": "FW-1: End-to-End Qwen2.5-1.5B Adaptation & Subspace Ablation",
+            "source": "Phase 3 Colab GPU (NVIDIA L4)",
+            "filename": "fw1_llm_adaptation_results.png",
+            "badge": "Phase 3 • FW-1",
+            "description": "Two-stage continual adaptation of Qwen/Qwen2.5-1.5B with SPARSE-INDIC active-bank sparse cross-entropy (12,000 Wikipedia paragraphs + 25% English replay), comparing PanIndicSubspace initialization vs. mean-subword and random init, plus Belebele B=96 accuracy and live <SWITCH:hin_Deva> sentinel swapping.",
+            "impact": "28.00% Belebele B=96 accuracy (+3.75% over Matched-Compute Dense LoRA 24.25%), 1.0646 BPB, 7.63 ms live bank swap with 0 leakage, and 1.34× Kannada generation speedup."
+        },
+        {
+            "id": "fw2_router_disambiguation",
+            "title": "FW-2: Learned Sub-Millisecond Shared-Script & Code-Mix Router",
+            "source": "Phase 3 • 11,132 FLORES devtest sentences",
+            "filename": "fw2_router_disambiguation.png",
+            "badge": "Phase 3 • FW-2",
+            "description": "Character 2–4 gram Naive Bayes disambiguators trained strictly on FLORES dev splits resolving Devanagari (5-way), Bengali-Assamese (3-way), and Perso-Arabic (3-way) shared scripts, plus Romanized code-mix recall and English false-positive rejection.",
+            "impact": "99.20% mean shared-script accuracy (vs. 18.18% heuristic) at p50 = 0.524 ms, 0.00% English Belebele FP, 100% code-mix recall, eliminating 25.8%–51.9% misrouting token tax."
+        },
+        {
+            "id": "fw4_extended_21lang",
+            "title": "FW-4: 21-Language, 13-Script Extended SPARSE-INDIC Parity",
+            "source": "Phase 3 • 21,252 FLORES-200 devtest sentences",
+            "filename": "fw4_extended_21lang_parity.png",
+            "badge": "Phase 3 • FW-4",
+            "description": "Generalizes SPARSE-INDIC beyond 12 Brahmic languages to Perso-Arabic (Urdu, Sindhi, Kashmiri), Ol Chiki (Santali), shared-script Devanagari/Bengali (Maithili, Sanskrit, Manipuri), Thai, and Ethiopic (Amharic) via 384-token Script-Relative Fallback.",
+            "impact": "80.30% FLOP reduction (204,032 total -> 40,192 active vocab), 1.115× mean parity (1.129× non-Brahmic, Gini 0.0344), 100.0% lossless & 0.0000% split graphemes."
+        },
+        {
+            "id": "fw7_causal_scaling",
+            "title": "FW-7: Multi-Scale Causal Audit (0.5B–14B) & Generative CoT Output Tax",
+            "source": "Phase 3 Colab GPU (5 Models × 2,100 Indic Items)",
+            "filename": "fw7_causal_scaling_and_output_tax.png",
+            "badge": "Phase 3 • FW-7",
+            "description": "Evaluates 5 ungated LLMs (Qwen2.5-0.5B, 3B, 7B, 14B, and Qwen3-4B) across 15 Belebele languages at B=96 and B=192 with 5,000-resample paired bootstrap, plus chat-formatted CoT output-cap evaluation on Qwen2.5-7B-Instruct.",
+            "impact": "Scaling amplifies the tokenizer tax (+2.33% at 0.5B -> +23.71% at 14B, p < 0.0001). Under 64-token CoT output caps, Indic accuracy collapses to 10.3% (87.2% premature truncation) vs. English 96.7%, recovering +37.8 pp under parity-scaled caps."
         }
     ]
 
+    # 8. Load Phase 3 (Future Works 1, 2, 4, 7) Tables & Summaries
+    phase3_data: Dict[str, Any] = {}
+    fw1_sum_path = TABLES_DIR / "fw1_summary.json"
+    if fw1_sum_path.exists():
+        with open(fw1_sum_path, "r", encoding="utf-8") as f:
+            phase3_data["fw1_summary"] = json.load(f)
+    for key, fname in [
+        ("fw1_belebele", "fw1_belebele_downstream.csv"),
+        ("fw1_bpb", "fw1_bpb_flores.csv"),
+        ("fw2_benchmark", "fw2_router_benchmark.csv"),
+        ("fw2_misrouting", "fw2_misrouting_parity_impact.csv"),
+        ("fw4_summary", "fw4_extended_summary.csv"),
+        ("fw7_scaling", "fw7_causal_scaling_summary.csv"),
+        ("fw7_output_tax", "fw7_generative_output_tax.csv"),
+    ]:
+        fpath = TABLES_DIR / fname
+        if fpath.exists():
+            phase3_data[key] = pd.read_csv(fpath).to_dict(orient="records")
+
     final_payload = {
-        "version": "2.0.0",
+        "version": "3.0.0",
         "title": "SPARSE-INDIC Comparative Tokenizer Playground",
-        "subtitle": "Quantifying Downstream Costs, Causal Disentanglement, and Active-Routed Sparsity for Indian Languages",
+        "subtitle": "Quantifying Downstream Costs, Causal Disentanglement, Active-Routed Sparsity, and End-to-End GPU Adaptation (Phase 1–3)",
         "tokenizers_metadata": tokenizer_metadata,
         "probes": all_traces,
         "scorecard": scorecard_data,
         "figures": figures_metadata,
+        "phase3": phase3_data,
     }
 
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         json.dump(final_payload, f, indent=2, ensure_ascii=False)
+    with open(OUTPUT_JS_PATH, "w", encoding="utf-8") as f:
+        f.write("window.EMBEDDED_DEMO_DATA = " + json.dumps(final_payload, indent=2, ensure_ascii=False) + ";")
 
-    print(f"\n[SUCCESS] Successfully generated demo dataset at: {OUTPUT_PATH}")
+    print(f"\n[SUCCESS] Successfully generated demo dataset at: {OUTPUT_PATH} & {OUTPUT_JS_PATH}")
     print(f"File size: {OUTPUT_PATH.stat().st_size:,} bytes")
 
 
